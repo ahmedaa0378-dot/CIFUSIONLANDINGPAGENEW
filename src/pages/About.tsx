@@ -15,6 +15,7 @@ const milestones = [
   { year: '2025', event: 'Platform built and validated for manufacturing, healthcare, pharma, and aerospace use cases' },
   { year: '2026', event: 'First enterprise customer goes live in production' },
   { year: '2026', event: 'AI coaching engine and interactive Lean Six Sigma templates launch' },
+  { year: '2026', event: 'Assessments, the strategy and roadmap board, Admin Center and AI Assistant launch, bringing top-down strategy and frontline ideas into one pipeline' },
 ];
 
 export default function About() {

@@ -15,7 +15,7 @@ const ROUTE_META: Record<string, Meta> = {
   '/': {
     title: 'CIFusion.ai — AI-Powered Continuous Improvement & Lean Six Sigma',
     description:
-      'Capture frontline improvement ideas, get GPT-4 Lean Six Sigma methodology recommendations, and track projects to proven ROI. Built for mid-market operations teams.',
+      'Capture frontline improvement ideas, get AI Lean Six Sigma methodology recommendations, and track projects to proven ROI. Built for mid-market operations teams.',
   },
   '/platform': {
     title: 'Platform — CIFusion.ai',

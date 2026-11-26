@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Factory, Heart, Pill, Car, Plane, ArrowRight, CheckCircle2, TrendingUp } from 'lucide-react';
+import { Factory, Heart, Pill, Car, Plane, ArrowRight, CheckCircle2, TrendingUp, ClipboardCheck, Gauge } from 'lucide-react';
 
 const industries = [
   {
@@ -54,6 +54,32 @@ export default function Solutions() {
           <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
             CIFusion adapts to the specific challenges, compliance requirements, and improvement culture of your sector.
           </p>
+        </div>
+      </section>
+
+      {/* Start with an assessment */}
+      <section className="section-padding pb-16">
+        <div className="max-w-6xl mx-auto card-glass p-8 md:p-10">
+          <span className="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold tracking-[1.5px] uppercase gradient-bg text-white mb-4">New</span>
+          <h2 className="font-heading text-2xl md:text-3xl font-extrabold tracking-tight mb-3 text-gray-900 dark:text-white">
+            Not Sure Where to Start? <span className="gradient-text">Start With an Assessment.</span>
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-3xl mb-8">
+            Whatever your sector, CIFusion can assess where you stand, show the gaps, and turn them into a prioritised roadmap that sits alongside the ideas coming from your frontline teams.
+          </p>
+          <div className="grid md:grid-cols-2 gap-5">
+            <div className="p-6 rounded-xl bg-purple-500/[0.03] dark:bg-purple-500/[0.06] border border-purple-500/10">
+              <ClipboardCheck className="w-5 h-5 text-purple-500 mb-3" />
+              <h3 className="font-heading text-base font-bold mb-1.5 text-gray-900 dark:text-white">ISO 9001 Gap Assessment</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">A quality framework that fits every industry. Upload an existing audit or assessment report for AI analysis, or answer a guided questionnaire.</p>
+            </div>
+            <div className="p-6 rounded-xl bg-orange-500/[0.03] dark:bg-orange-500/[0.06] border border-orange-500/10">
+              <Gauge className="w-5 h-5 text-orange-500 mb-3" />
+              <h3 className="font-heading text-base font-bold mb-1.5 text-gray-900 dark:text-white">Industry 4.0 Readiness Assessment</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">Scored in bands 0 to 5 across process, technology, organisation, and sustainability and resilience. Most relevant to manufacturing and industrial operations.</p>
+            </div>
+          </div>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-6">Indicative self-assessments to guide your roadmap. Not a certification or an official third-party assessment.</p>
         </div>
       </section>
 

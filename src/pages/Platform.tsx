@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Brain, Lightbulb, GitBranch, BarChart3, Repeat, Shield, ArrowRight, ChevronRight, Zap, Target, CheckCircle2 } from 'lucide-react';
+import { Brain, Lightbulb, GitBranch, BarChart3, Repeat, Shield, ArrowRight, ChevronRight, Zap, Target, CheckCircle2, ClipboardCheck, Map, Settings2, MessageSquare } from 'lucide-react';
 
 const capabilities = [
   {
@@ -10,7 +10,7 @@ const capabilities = [
   },
   {
     icon: Brain, title: 'AI Analysis Engine',
-    desc: 'GPT-4 analyzes every submission and recommends the optimal Lean Six Sigma methodology. It considers problem type, scope, data availability, and organizational context.',
+    desc: 'AI analyzes every submission and recommends the optimal Lean Six Sigma methodology. It considers problem type, scope, data availability, and organizational context.',
     details: ['DMAIC, Kaizen, 5 Whys, FMEA, A3', 'Confidence scoring', 'Methodology justification', 'Alternative recommendations'],
     img: '/platform-ai-analysis.png',
   },
@@ -40,6 +40,29 @@ const capabilities = [
   },
 ];
 
+const newCapabilities = [
+  {
+    icon: ClipboardCheck, title: 'Framework Studio: Assessments',
+    desc: 'Start top-down. Assess your organization against ISO 9001 or run the Industry 4.0 Readiness Assessment, then let AI turn the gaps into prioritised recommendations and projects.',
+    details: ['Upload an existing report or answer a guided questionnaire', 'ISO 9001 gap assessment', 'Industry 4.0 readiness, scored in bands 0 to 5', 'Bring your own framework or standard', 'Findings become projects in one click'],
+  },
+  {
+    icon: Map, title: 'Strategy and Roadmap Board',
+    desc: 'One board from strategic goal to finished task. Plan on a timeline, run the work on a board, and rank the portfolio by impact.',
+    details: ['Strategy, Roadmap, Board, List and Prioritise views', 'Gantt timeline with editable dates', 'Goals, sub-goals, tasks and subtasks', 'Prioritisation scoring you control'],
+  },
+  {
+    icon: MessageSquare, title: 'AI Assistant',
+    desc: 'An assistant that speaks the language of continuous improvement, knows which screen and record you are on, and points you to the next step.',
+    details: ['Aware of the screen and record in front of you', 'Answers with links to the right place in CIFusion', 'Coaching inside every Lean Six Sigma template', 'Monthly chat credits per user'],
+  },
+  {
+    icon: Settings2, title: 'Admin Center',
+    desc: 'Configure CIFusion to match how your organization works, without code. Each department gets a workspace with its own roles and vocabulary.',
+    details: ['Workspaces, departments and role names', 'Approval workflows and project lifecycle gates', 'Savings rules, custom fields and terminology', 'AI governance, audit log and data retention'],
+  },
+];
+
 const lssTemplates = [
   { name: 'DMAIC', desc: 'Define, Measure, Analyze, Improve, Control — for complex, data-driven problems.' },
   { name: 'Kaizen', desc: 'Rapid improvement events for quick wins and team-driven solutions.' },
@@ -58,10 +81,10 @@ export default function Platform() {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <p className="text-xs font-mono font-medium text-purple-600 dark:text-purple-400 tracking-widest uppercase mb-3">Platform</p>
           <h1 className="font-heading text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight text-gray-900 dark:text-white">
-            The Complete CI Platform, <span className="gradient-text">Powered by AI</span>
+            The Operating System for <span className="gradient-text">Operational Savings</span>
           </h1>
           <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed mb-8">
-            From idea submission to documented savings — CIFusion handles the entire continuous improvement lifecycle with AI intelligence at every step.
+            From assessment and idea to documented savings. CIFusion connects strategy and the shop floor in one pipeline, with AI at every step.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link to="/demo" className="btn-primary inline-flex items-center gap-2">Request a Demo <ArrowRight className="w-4 h-4" /></Link>
@@ -74,7 +97,7 @@ export default function Platform() {
       <section className="section-padding py-16 border-y border-gray-200/50 dark:border-purple-500/8 bg-gray-50/50 dark:bg-gray-950/30">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            {['Submit', 'Analyze', 'Approve', 'Execute', 'Measure'].map((step, i) => (
+            {['Assess or Submit', 'Analyze', 'Approve', 'Execute', 'Measure'].map((step, i) => (
               <div key={step} className="relative text-center">
                 <div className="w-12 h-12 mx-auto rounded-xl gradient-bg flex items-center justify-center mb-3">
                   <span className="text-white font-heading font-bold text-sm">{String(i + 1).padStart(2, '0')}</span>
@@ -138,8 +161,46 @@ export default function Platform() {
         </div>
       </section>
 
-      {/* LSS Templates */}
+      {/* New capabilities */}
       <section className="section-padding py-24 bg-gray-50/50 dark:bg-gray-950/30">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-14">
+            <span className="inline-block px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-[2px] uppercase gradient-bg text-white mb-4">New</span>
+            <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+              Top-Down Strategy Meets <span className="gradient-text">Bottom-Up Ideas</span>
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
+              Assessments set the direction. Frontline ideas supply the detail. Both land in the same portfolio, are prioritised together, and are tracked to validated savings.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {newCapabilities.map((cap) => (
+              <div key={cap.title} className="card-glass p-8 relative overflow-hidden">
+                <span className="absolute top-6 right-6 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-[1.5px] uppercase bg-orange-500/10 text-orange-600 dark:text-orange-400">New</span>
+                <div className="w-11 h-11 rounded-xl gradient-bg flex items-center justify-center mb-5">
+                  <cap.icon className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="font-heading text-xl font-bold mb-3 text-gray-900 dark:text-white">{cap.title}</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-5">{cap.desc}</p>
+                <ul className="space-y-2">
+                  {cap.details.map((d) => (
+                    <li key={d} className="flex items-start gap-2.5 text-sm text-gray-500 dark:text-gray-400">
+                      <CheckCircle2 className="w-4 h-4 text-purple-500 flex-shrink-0 mt-0.5" />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-gray-400 dark:text-gray-500 text-center mt-8 max-w-2xl mx-auto">
+            Assessments in CIFusion are indicative self-assessments that guide your improvement roadmap. They are not a certification or an official third-party assessment.
+          </p>
+        </div>
+      </section>
+
+      {/* LSS Templates */}
+      <section className="section-padding py-24">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-14">
             <p className="text-xs font-mono font-medium text-purple-600 dark:text-purple-400 tracking-widest uppercase mb-3">Built-in Methodologies</p>
@@ -168,7 +229,7 @@ export default function Platform() {
       </section>
 
       {/* Security */}
-      <section className="section-padding py-24">
+      <section className="section-padding py-24 bg-gray-50/50 dark:bg-gray-950/30">
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div>
             <p className="text-xs font-mono font-medium text-purple-600 dark:text-purple-400 tracking-widest uppercase mb-3">Enterprise-Grade Security</p>
@@ -194,7 +255,7 @@ export default function Platform() {
       </section>
 
       {/* CTA */}
-      <section className="section-padding py-20 bg-gray-50/50 dark:bg-gray-950/30 text-center">
+      <section className="section-padding py-20 text-center">
         <div className="max-w-2xl mx-auto">
           <h2 className="font-heading text-2xl md:text-3xl font-extrabold tracking-tight mb-4 text-gray-900 dark:text-white">
             Ready to See It <span className="gradient-text">Live?</span>

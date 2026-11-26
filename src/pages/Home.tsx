@@ -4,6 +4,7 @@ import {
   Brain, Zap, ArrowRight, Lightbulb, GitBranch, CheckCircle2,
   Target, Layers, Globe, ChevronRight, Star, Factory, Heart, Pill, Car, Plane, Building2,
   AlertTriangle, TrendingUp, Shield, BarChart3, Repeat, Quote, Award,
+  ClipboardCheck, Map, MessageSquare, Settings2,
 } from 'lucide-react';
 
 /* ============================================================
@@ -72,13 +73,37 @@ function AnimatedSection({ children, className = '', delay = 0 }: { children: Re
 }
 
 /* ============================================================
+   HERO MOTION PANEL (muted loop; still image for reduced motion)
+   ============================================================ */
+function HeroMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const label = 'Animation showing validated savings growing, assessments and frontline ideas merging into one pipeline, and CIFusion product screens';
+  if (reduced) {
+    return <img src="/hero-poster.jpg" alt={label} className="absolute inset-0 w-full h-full object-cover" />;
+  }
+  return (
+    <video className="absolute inset-0 w-full h-full object-cover" autoPlay muted loop playsInline preload="metadata" poster="/hero-poster.jpg" aria-label={label}>
+      <source src="/hero-loop.webm" type="video/webm" />
+      <source src="/hero-loop.mp4" type="video/mp4" />
+    </video>
+  );
+}
+
+/* ============================================================
    DATA
    ============================================================ */
 const stats = [
   { value: '10', label: 'Lean Six Sigma templates, AI-generated', color: 'text-purple-500' },
   { value: '5', label: 'Role-based workflows, Employee to Admin', color: 'text-orange-500' },
   { value: '6', label: 'Industries the platform is built for', color: 'text-pink-500' },
-  { value: 'GPT-4', label: 'Powering every methodology recommendation', color: 'text-emerald-500' },
+  { value: '2', label: 'Ways in: top-down assessments, bottom-up ideas', color: 'text-emerald-500' },
 ];
 
 const problemStats = [
@@ -90,18 +115,37 @@ const problemStats = [
 
 const howItWorks = [
   { step: '01', title: 'Submit', desc: 'Any employee submits an improvement idea — quality issue, safety risk, process waste. Takes 2 minutes from their phone or desktop.', emoji: '💡' },
-  { step: '02', title: 'AI Analyzes', desc: 'GPT-4 recommends the right Lean Six Sigma approach — DMAIC, Kaizen, 5 Whys, FMEA — with confidence scores and reasoning.', emoji: '🤖' },
+  { step: '02', title: 'AI Analyzes', desc: 'AI recommends the right Lean Six Sigma approach — DMAIC, Kaizen, 5 Whys, FMEA — with confidence scores and reasoning.', emoji: '🤖' },
   { step: '03', title: 'Track & Execute', desc: 'Managers approve, CSI Heads prioritize. Projects tracked through milestones, tasks, and progress with full team visibility.', emoji: '📊' },
   { step: '04', title: 'Prove ROI', desc: 'Hard and soft savings documented, validated by leadership, and replicated across sites. Real numbers for the boardroom.', emoji: '💰' },
 ];
 
 const features = [
-  { icon: Brain, title: 'AI-Powered Recommendations', desc: 'GPT-4 analyzes each idea and recommends the optimal CI methodology — Kaizen, DMAIC, 5 Whys, FMEA, A3 — with confidence scoring, complexity estimates, and alternative suggestions.' },
+  { icon: Brain, title: 'AI-Powered Recommendations', desc: 'AI analyzes each idea and recommends the optimal CI methodology — Kaizen, DMAIC, 5 Whys, FMEA, A3 — with confidence scoring, complexity estimates, and alternative suggestions.' },
   { icon: BarChart3, title: 'Data Analysis Engine', desc: 'Upload CSV datasets, generate Pareto charts, control charts, and scatter plots instantly. AI identifies patterns, root causes, and improvement opportunities hidden in your operational data.' },
   { icon: GitBranch, title: 'Smart Approval Workflows', desc: 'Two-level approval: Manager → CSI Head. Request more info, park ideas, fast-track urgent ones. Automated notifications keep everyone in the loop with full audit trail.' },
   { icon: Target, title: 'Project Tracking & ROI', desc: 'Kanban boards, milestones, tasks, and savings tracking. From approved idea to validated results — every step documented with hard and soft dollar impact.' },
   { icon: Repeat, title: 'Cross-Site Replication', desc: "Proven improvements replicated across all your sites automatically. What works in Plant A gets deployed to Plant B, C, and D — with full tracking and site-specific savings." },
   { icon: Shield, title: 'Enterprise Security', desc: 'Row-level tenant isolation, SSO via Azure Entra / Okta, role-based access, custom branding, and dedicated database options for compliance-heavy industries.' },
+];
+
+const funnels = [
+  {
+    icon: ClipboardCheck, kicker: 'Top-down', title: 'Assessments set the direction', accent: 'text-purple-600 dark:text-purple-400',
+    desc: 'Assess against ISO 9001 or run the Industry 4.0 Readiness Assessment. Upload a report you already have, or answer a guided questionnaire. AI turns the gaps into prioritised recommendations.',
+    points: ['ISO 9001 gap assessment', 'Industry 4.0 readiness, bands 0 to 5', 'Bring your own framework'],
+  },
+  {
+    icon: Lightbulb, kicker: 'Bottom-up', title: 'Frontline ideas supply the detail', accent: 'text-orange-600 dark:text-orange-400',
+    desc: 'Anyone can log a problem or an idea in two minutes. AI recommends the right Lean Six Sigma approach and routes it through approval.',
+    points: ['Guided idea submission', 'AI methodology recommendation', 'Two-level approval'],
+  },
+];
+
+const newCapabilities = [
+  { icon: Map, title: 'Strategy and Roadmap Board', desc: 'Strategy, Roadmap, Board, List and Prioritise views. Plan on a Gantt timeline from goal to subtask, then rank the portfolio by impact.' },
+  { icon: MessageSquare, title: 'AI Assistant', desc: 'Knows the screen and record you are on, answers in the language of continuous improvement, and links you to the next step.' },
+  { icon: Settings2, title: 'Admin Center', desc: 'Configure workspaces, role names, terminology, approval workflows and savings rules to match how you work. No code.' },
 ];
 
 const caseStudies = [
@@ -113,7 +157,7 @@ const caseStudies = [
       { val: '78%', label: 'First-Time Right Approach', color: 'text-emerald-400' },
       { val: '$340K', label: 'Savings from Correct CI Match', color: 'text-pink-400' },
     ],
-    story: "A pharmaceutical manufacturer was running 5S projects for problems that needed DMAIC, and Kaizen events for issues requiring FMEA. After deploying CIFusion's AI recommendation engine, every idea submission receives an instant GPT-4 analysis. Within 6 months, the plant achieved 92% accuracy in methodology matching and documented $340K in savings.",
+    story: "A pharmaceutical manufacturer was running 5S projects for problems that needed DMAIC, and Kaizen events for issues requiring FMEA. After deploying CIFusion's AI recommendation engine, every idea submission receives an instant AI analysis. Within 6 months, the plant achieved 92% accuracy in methodology matching and documented $340K in savings.",
     quote: '"We used to spend two weeks debating which methodology to use. Now the AI recommends in seconds, and it\'s right 9 out of 10 times."',
     author: '— Pharmaceutical Manufacturing',
     img: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=220&fit=crop&q=80',
@@ -173,7 +217,7 @@ const caseStudies = [
 ];
 
 const whyNow = [
-  { num: '01', icon: '🎯', title: 'AI Without the Guesswork', desc: "Boards are demanding AI strategies yesterday. CIFusion is a tangible, measurable AI deployment that proves value in weeks — not a science project that takes years. Your first \"AI win\" starts with listening to your people and letting GPT-4 do what it does best." },
+  { num: '01', icon: '🎯', title: 'AI Without the Guesswork', desc: "Boards are demanding AI strategies yesterday. CIFusion is a tangible, measurable AI deployment that proves value in weeks — not a science project that takes years. Your first \"AI win\" starts with listening to your people and letting AI do what it does best." },
   { num: '02', icon: '📡', title: 'Data-Driven, Not Data-Drowned', desc: "You don't need a data lake or a team of data scientists. CIFusion turns everyday observations from your frontline workers into structured data, then uses AI to extract actionable insights. Your workforce IS your most valuable data source." },
   { num: '03', icon: '👂', title: 'Listen to Win', desc: 'Companies that systematically listen to their workforce outperform competitors by 4.6x. CIFusion gives every employee a voice and every leader the data to act on it. Engagement goes up. Turnover goes down. Improvements compound.' },
 ];
@@ -201,71 +245,45 @@ export default function Home() {
   return (
     <div>
       {/* ===== HERO ===== */}
-      <section className="relative min-h-screen flex items-center section-padding pt-28 pb-20 overflow-hidden">
+      <section className="relative overflow-hidden">
         <div className="absolute inset-0 grid-bg" />
-        <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-purple-500/5 dark:bg-purple-500/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[10%] right-[10%] w-[400px] h-[400px] bg-orange-500/5 dark:bg-orange-500/5 rounded-full blur-[100px]" />
-        <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col lg:flex-row items-center gap-16">
-          <div className="flex-1 max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-purple-500/20 bg-purple-500/5 dark:bg-purple-500/10 mb-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-medium text-purple-600 dark:text-purple-400 tracking-wide">AI-Powered Continuous Improvement Platform</span>
-            </div>
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-gray-900 dark:text-white">
-              Your Workforce Already Knows What's Broken.{' '}
-              <span className="gradient-text">We Give Them AI to Fix It.</span>
-            </h1>
-            <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-10 max-w-lg">
-              CIFusion captures frontline ideas, uses GPT-4 to recommend Lean Six Sigma methodologies, tracks projects to completion, and proves ROI with hard data — all in one platform.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link to="/demo" className="btn-primary inline-flex items-center gap-2">Request a Demo <ArrowRight className="w-4 h-4" /></Link>
-              <Link to="/platform" className="btn-secondary inline-flex items-center gap-2">See How It Works <ChevronRight className="w-4 h-4" /></Link>
-            </div>
-            <div className="mt-12 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center flex-shrink-0">
-                <Award className="w-5 h-5 text-white" />
+        <div className="absolute top-[20%] left-[5%] w-[500px] h-[500px] bg-purple-500/5 dark:bg-purple-500/10 rounded-full blur-[120px]" />
+        <div className="relative z-10 section-padding pt-28 pb-10 lg:pb-20 lg:min-h-screen lg:flex lg:items-center">
+          <div className="max-w-7xl mx-auto w-full">
+            <div className="lg:w-[47%] lg:pr-8">
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-purple-500/20 bg-purple-500/5 dark:bg-purple-500/10 mb-7">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-xs font-medium text-purple-600 dark:text-purple-400 tracking-wide">The AI Operating System for Operational Savings</span>
               </div>
-              <div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">Built by a Lean Six Sigma Master Black Belt</p>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">18+ years of real continuous improvement experience</p>
+              <h1 className="font-heading text-4xl md:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight mb-6 text-gray-900 dark:text-white">
+                Turn Everyday Work Into{' '}
+                <span className="gradient-text">Measurable Savings.</span>
+              </h1>
+              <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-10 max-w-lg">
+                CIFusion brings top-down assessments and frontline ideas into one pipeline. AI recommends the right Lean Six Sigma approach, projects are tracked to completion, and every dollar saved is validated.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Link to="/demo" className="btn-primary inline-flex items-center gap-2">Request a Demo <ArrowRight className="w-4 h-4" /></Link>
+                <Link to="/platform" className="btn-secondary inline-flex items-center gap-2">See How It Works <ChevronRight className="w-4 h-4" /></Link>
+              </div>
+              <div className="mt-12 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center flex-shrink-0">
+                  <Award className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">Built by a Lean Six Sigma Master Black Belt</p>
+                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">18+ years of real continuous improvement experience</p>
+                </div>
               </div>
             </div>
           </div>
-{/* Hero Image with glow */}
-<div className="flex-1 max-w-lg w-full">
-  <div className="relative group animate-float-slow">
-    {/* Glowing aura behind */}
-    <div
-      className="absolute -inset-6 rounded-[2rem] opacity-50 blur-3xl transition-all duration-700 group-hover:opacity-70"
-      style={{
-        background:
-          'linear-gradient(135deg, rgba(124,58,237,0.45), rgba(236,72,153,0.35), rgba(249,115,22,0.45))',
-      }}
-    />
-    {/* Secondary inner glow */}
-    <div
-      className="absolute -inset-1 rounded-2xl opacity-60 blur-md"
-      style={{
-        background:
-          'linear-gradient(135deg, rgba(124,58,237,0.6), rgba(249,115,22,0.6))',
-      }}
-    />
-    {/* Gradient border + image */}
-    <div className="relative rounded-2xl p-[1.5px] gradient-bg shadow-2xl shadow-purple-500/30">
-      <div className="rounded-2xl overflow-hidden bg-white dark:bg-gray-950">
-        <img
-          src="/hero-ai-recommender.png"
-          alt="CIFusion AI recommending Lean Six Sigma methodology for a frontline idea"
-          className="w-full h-auto block"
-          loading="eager"
-        />
-    </div>
-          </div>
-      </div>
-    </div>
-  </div>
-</section>
+        </div>
+        {/* Motion panel: in flow on mobile, fills the right side of the hero on desktop */}
+        <div className="relative z-10 mx-6 md:mx-12 mb-14 aspect-[8/9] max-h-[640px] rounded-3xl overflow-hidden bg-[#030712] shadow-2xl shadow-purple-500/20 lg:absolute lg:m-0 lg:max-h-none lg:aspect-auto lg:top-[72px] lg:bottom-0 lg:right-0 lg:w-[48%] lg:rounded-none lg:rounded-tl-[2.5rem] lg:shadow-none">
+          <HeroMotion />
+          <div className="hidden dark:lg:block absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#030712] to-transparent pointer-events-none" />
+        </div>
+      </section>
       {/* ===== TRUST BAR ===== */}
       <section className="section-padding py-10 border-y border-gray-200/50 dark:border-purple-500/8 bg-gray-50/50 dark:bg-gray-950/50">
         <div className="max-w-7xl mx-auto text-center">
@@ -348,13 +366,59 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== TWO FUNNELS (NEW) ===== */}
+      <section className="section-padding py-24 bg-gray-50/50 dark:bg-gray-950/30">
+        <div className="max-w-7xl mx-auto">
+          <AnimatedSection className="text-center">
+            <span className="inline-block px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-[2px] uppercase gradient-bg text-white mb-4">New</span>
+            <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-gray-900 dark:text-white">Two Ways In. <span className="gradient-text">One Pipeline to Savings.</span></h2>
+            <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mb-14">Strategy from the top and ideas from the floor land in the same portfolio, get prioritised together, and are tracked to validated results.</p>
+          </AnimatedSection>
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
+            {funnels.map((fn, i) => (
+              <AnimatedSection key={fn.title} delay={i * 0.1}>
+                <div className="h-full rounded-2xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-8 text-left">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-11 h-11 rounded-xl gradient-bg flex items-center justify-center"><fn.icon className="w-5 h-5 text-white" /></div>
+                    <span className={`text-xs font-mono font-medium tracking-widest uppercase ${fn.accent}`}>{fn.kicker}</span>
+                  </div>
+                  <h3 className="font-heading text-xl font-bold mb-3 text-gray-900 dark:text-white">{fn.title}</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-5">{fn.desc}</p>
+                  <ul className="space-y-2">
+                    {fn.points.map((pt) => (
+                      <li key={pt} className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-400"><CheckCircle2 className="w-4 h-4 text-purple-500 flex-shrink-0" />{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {newCapabilities.map((c, i) => (
+              <AnimatedSection key={c.title} delay={i * 0.1}>
+                <div className="relative h-full rounded-2xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900/50 p-7 text-left">
+                  <span className="absolute top-5 right-5 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-[1.5px] uppercase bg-orange-500/10 text-orange-600 dark:text-orange-400">New</span>
+                  <div className="w-11 h-11 rounded-xl bg-purple-500/8 dark:bg-purple-500/12 flex items-center justify-center mb-4"><c.icon className="w-5 h-5 text-purple-500" /></div>
+                  <h3 className="font-heading text-base font-bold mb-2 text-gray-900 dark:text-white">{c.title}</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-500 leading-relaxed">{c.desc}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <Link to="/platform" className="inline-flex items-center gap-2 text-sm font-semibold text-purple-600 dark:text-purple-400 hover:text-orange-500 transition-colors">See everything on the Platform page <ArrowRight className="w-4 h-4" /></Link>
+            <p className="text-xs text-gray-400 dark:text-gray-500 mt-4">Assessments are indicative self-assessments, not a certification or an official third-party assessment.</p>
+          </div>
+        </div>
+      </section>
+
       {/* ===== FEATURES ===== */}
       <section className="section-padding py-24">
         <div className="max-w-7xl mx-auto text-center">
           <AnimatedSection>
             <span className="inline-block px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-[2px] uppercase bg-purple-500/7 text-purple-600 dark:text-purple-400 mb-4">Platform</span>
             <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-gray-900 dark:text-white">Everything You Need. <span className="gradient-text">Nothing You Don't.</span></h2>
-            <p className="text-gray-500 dark:text-gray-400 max-w-lg mx-auto mb-14">Built for manufacturing, healthcare, and enterprise — not another generic project tool.</p>
+            <p className="text-gray-500 dark:text-gray-400 max-w-lg mx-auto mb-14">Built for operations teams in any industry — not another generic project tool.</p>
           </AnimatedSection>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f, i) => (

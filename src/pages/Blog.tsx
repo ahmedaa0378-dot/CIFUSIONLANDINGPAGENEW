@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 // ============================================
@@ -36,7 +36,7 @@ const ARTICLES = [
       <p>Each of these datasets contains patterns that point to specific, actionable improvements. The challenge has always been finding those patterns — until now.</p>
 
       <h2>How AI Data Analysis Actually Works</h2>
-      <p>Modern AI (specifically large language models like GPT-4o) can analyze operational data in a way that was previously only possible with experienced Six Sigma Black Belts. Here's the practical workflow:</p>
+      <p>Modern AI (specifically large language models) can analyze operational data in a way that was previously only possible with experienced Six Sigma Black Belts. Here's the practical workflow:</p>
       <ol>
         <li><strong>Upload your file</strong> — CSV or Excel, straight from your existing systems. No data transformation needed.</li>
         <li><strong>Select relevant columns</strong> — Tell the AI which columns matter (defect type, machine ID, shift, date, etc.).</li>
@@ -90,7 +90,7 @@ const ARTICLES = [
       <p>The problem is that this decision-making is locked in the heads of a few experienced practitioners. When a frontline employee submits an idea, they don't know whether it's a Kaizen or a DMAIC — and they shouldn't have to.</p>
 
       <h2>How AI Makes the Decision</h2>
-      <p>When an improvement idea is submitted in CIFusion.ai, GPT-4o evaluates it against the same criteria an experienced Black Belt would consider — but consistently and instantly.</p>
+      <p>When an improvement idea is submitted in CIFusion.ai, the AI evaluates it against the same criteria an experienced Black Belt would consider — but consistently and instantly.</p>
       <p>The AI analyzes the problem statement, proposed solution, category, estimated impact, and available context. It then maps these factors against the strengths of each methodology:</p>
       <ul>
         <li><strong>High complexity + data available → DMAIC</strong> — The problem needs statistical analysis and a structured approach</li>
@@ -192,7 +192,7 @@ const ARTICLES = [
       <h2>How It Works in Practice</h2>
       <ol>
         <li><strong>Type your problem</strong> — Describe the effect you're investigating</li>
-        <li><strong>Click AI Generate</strong> — GPT-4o analyzes the problem and generates causes across all 6M categories</li>
+        <li><strong>Click AI Generate</strong> — the AI analyzes the problem and generates causes across all 6M categories</li>
         <li><strong>Review and refine</strong> — Your team reviews the suggestions, removes irrelevant ones, adds their own knowledge</li>
         <li><strong>Investigate</strong> — Use the refined fishbone to prioritize which causes to verify with data</li>
       </ol>
@@ -510,7 +510,7 @@ function BlogHub() {
       <div className="mt-16 rounded-2xl bg-gradient-to-r from-purple-600 to-amber-500 p-8 md:p-12 text-center">
         <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-3">Ready to See AI-Powered CI in Action?</h2>
         <p className="text-white/80 mb-6 max-w-xl mx-auto">
-          CIFusion.ai captures frontline ideas, analyzes them with GPT-4o, and tracks projects to proven ROI. Request a demo and bring your own improvement challenges.
+          CIFusion.ai captures frontline ideas, analyzes them with AI, and tracks projects to proven ROI. Request a demo and bring your own improvement challenges.
         </p>
         <Link
           to="/demo"

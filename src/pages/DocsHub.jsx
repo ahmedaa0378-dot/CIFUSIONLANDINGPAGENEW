@@ -51,7 +51,7 @@ function HubPage({ onNavigate }) {
     { key: "manager", icon: "✅", title: "Manager Guide", desc: "Review submitted ideas, approve or request changes, monitor team progress", color: "from-green-600 to-green-700", badge: "Manager" },
     { key: "employee", icon: "💡", title: "Employee Guide", desc: "Submit improvement ideas, track status, respond to feedback, use LSS templates", color: "from-amber-500 to-amber-600", badge: "Employee" },
     { key: "lss", icon: "📐", title: "LSS Methodology Reference", desc: "Complete guide to DMAIC, Kaizen, PDCA, 5 Whys, FMEA, A3, and Value Stream Mapping", color: "from-pink-600 to-pink-700", badge: "Reference" },
-    { key: "ai", icon: "🤖", title: "AI Features Guide", desc: "How GPT-4o analyzes ideas, recommends methodologies, and processes operational data", color: "from-cyan-600 to-cyan-700", badge: "AI" },
+    { key: "ai", icon: "🤖", title: "AI Features Guide", desc: "How the AI analyzes ideas, recommends methodologies, and processes operational data", color: "from-cyan-600 to-cyan-700", badge: "AI" },
   ];
   return (
     <div>
@@ -154,9 +154,9 @@ function LSSPage() {
 }
 
 function AIPage() {
-  return (<div><Badge variant="cyan">AI Features</Badge><h1 className="text-3xl font-extrabold text-gray-900 dark:text-white mt-3 mb-2 tracking-tight">AI Features Guide</h1><p className="text-gray-500 dark:text-gray-400 mb-8 max-w-2xl leading-relaxed">GPT-4o as an embedded LSS consultant — analyzing ideas, recommending methodologies, coaching through templates, and finding opportunities in your data.</p>
+  return (<div><Badge variant="cyan">AI Features</Badge><h1 className="text-3xl font-extrabold text-gray-900 dark:text-white mt-3 mb-2 tracking-tight">AI Features Guide</h1><p className="text-gray-500 dark:text-gray-400 mb-8 max-w-2xl leading-relaxed">AI as an embedded LSS consultant — analyzing ideas, recommending methodologies, coaching through templates, and finding opportunities in your data.</p>
     <SH n="01" t="AI Idea Recommendation" />
-    <InfoCard icon="🧠" title="How It Works" variant="purple"><p>When you submit an idea, GPT-4o evaluates:</p><div className="mt-2 space-y-1"><p>• Problem complexity and scope</p><p>• Data availability and measurement capability</p><p>• Urgency and business impact</p><p>• Team size and skill requirements</p></div><p className="mt-2">Returns optimal methodology with reasoning, complexity, duration, and alternatives.</p></InfoCard>
+    <InfoCard icon="🧠" title="How It Works" variant="purple"><p>When you submit an idea, the AI evaluates:</p><div className="mt-2 space-y-1"><p>• Problem complexity and scope</p><p>• Data availability and measurement capability</p><p>• Urgency and business impact</p><p>• Team size and skill requirements</p></div><p className="mt-2">Returns optimal methodology with reasoning, complexity, duration, and alternatives.</p></InfoCard>
     <Screenshot alt="AI recommendation card" caption="AI recommendation with approach, reasoning, complexity, and confidence" />
     <SH n="02" t="AI Data Analysis" />
     <Step number={1} title="Upload Your Data"><p>Navigate to <Hi>AI Analysis</Hi>. Upload CSV or Excel operational data.</p></Step>
