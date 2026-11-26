@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useRef, useEffect, useState, useCallback } from 'react';
+import '../lib/scrollcraft.css';
+import '../lib/scrollcraft.js';
 import {
   Brain, Zap, ArrowRight, Lightbulb, GitBranch, CheckCircle2,
   Target, Layers, Globe, ChevronRight, Star, Factory, Heart, Pill, Car, Plane, Building2,
@@ -114,18 +116,20 @@ const problemStats = [
 ];
 
 const howItWorks = [
-  { step: '01', title: 'Submit', desc: 'Any employee submits an improvement idea — quality issue, safety risk, process waste. Takes 2 minutes from their phone or desktop.', emoji: '💡' },
-  { step: '02', title: 'AI Analyzes', desc: 'AI recommends the right Lean Six Sigma approach — DMAIC, Kaizen, 5 Whys, FMEA — with confidence scores and reasoning.', emoji: '🤖' },
-  { step: '03', title: 'Track & Execute', desc: 'Managers approve, CSI Heads prioritize. Projects tracked through milestones, tasks, and progress with full team visibility.', emoji: '📊' },
-  { step: '04', title: 'Prove ROI', desc: 'Hard and soft savings documented, validated by leadership, and replicated across sites. Real numbers for the boardroom.', emoji: '💰' },
+  { step: '01', title: 'Submit', desc: 'Anyone can log a quality issue, a safety risk or wasted effort from a phone or a desktop. The guided wizard takes about two minutes.', img: '/step-submit.png', alt: 'CIFusion idea submission wizard with its five steps' },
+  { step: '02', title: 'AI Analyzes', desc: 'AI recommends a Lean Six Sigma approach such as DMAIC, Kaizen, 5 Whys or FMEA, and shows a confidence score with its reasoning.', img: '/step-analyze.png', alt: 'CIFusion screen for choosing a CI approach, with the AI pick marked' },
+  { step: '03', title: 'Track and Execute', desc: 'Managers approve and CSI Heads prioritize. Each project then moves through milestones and tasks the whole team can see.', img: '/step-track.png', alt: 'CIFusion conversion funnel from submitted idea to closed, validated project' },
+  { step: '04', title: 'Prove ROI', desc: 'Leadership validates hard and soft savings, and fixes that work are replicated at your other sites.', img: '/step-roi.png', alt: 'CIFusion cumulative savings chart comparing actual and projected savings' },
 ];
+// Scroll windows for the pinned act: each step fades in as the last fades out.
+const STEP_CUES = ['0 0.27 0', '0.23 0.52', '0.48 0.77', '0.73'];
 
 const features = [
-  { icon: Brain, title: 'AI-Powered Recommendations', desc: 'AI analyzes each idea and recommends the optimal CI methodology — Kaizen, DMAIC, 5 Whys, FMEA, A3 — with confidence scoring, complexity estimates, and alternative suggestions.' },
+  { icon: Brain, title: 'AI-Powered Recommendations', desc: 'AI analyzes each idea and recommends a CI methodology (Kaizen, DMAIC, 5 Whys, FMEA or A3) with a confidence score, a complexity estimate and alternatives.' },
   { icon: BarChart3, title: 'Data Analysis Engine', desc: 'Upload CSV datasets, generate Pareto charts, control charts, and scatter plots instantly. AI identifies patterns, root causes, and improvement opportunities hidden in your operational data.' },
   { icon: GitBranch, title: 'Smart Approval Workflows', desc: 'Two-level approval: Manager → CSI Head. Request more info, park ideas, fast-track urgent ones. Automated notifications keep everyone in the loop with full audit trail.' },
-  { icon: Target, title: 'Project Tracking & ROI', desc: 'Kanban boards, milestones, tasks, and savings tracking. From approved idea to validated results — every step documented with hard and soft dollar impact.' },
-  { icon: Repeat, title: 'Cross-Site Replication', desc: "Proven improvements replicated across all your sites automatically. What works in Plant A gets deployed to Plant B, C, and D — with full tracking and site-specific savings." },
+  { icon: Target, title: 'Project Tracking & ROI', desc: 'Kanban boards, milestones, tasks, and savings tracking. Every step from approved idea to validated result is documented with its hard and soft dollar impact.' },
+  { icon: Repeat, title: 'Cross-Site Replication', desc: "An improvement proven at Plant A can be replicated at Plants B, C and D, with tracking and savings recorded for each site." },
   { icon: Shield, title: 'Enterprise Security', desc: 'Row-level tenant isolation, SSO via Azure Entra / Okta, role-based access, custom branding, and dedicated database options for compliance-heavy industries.' },
 ];
 
@@ -159,7 +163,7 @@ const caseStudies = [
     ],
     story: "A pharmaceutical manufacturer was running 5S projects for problems that needed DMAIC, and Kaizen events for issues requiring FMEA. After deploying CIFusion's AI recommendation engine, every idea submission receives an instant AI analysis. Within 6 months, the plant achieved 92% accuracy in methodology matching and documented $340K in savings.",
     quote: '"We used to spend two weeks debating which methodology to use. Now the AI recommends in seconds, and it\'s right 9 out of 10 times."',
-    author: '— Pharmaceutical Manufacturing',
+    author: 'Pharmaceutical Manufacturing',
     img: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=220&fit=crop&q=80',
   },
   {
@@ -172,7 +176,7 @@ const caseStudies = [
     ],
     story: "An automotive parts supplier had years of quality data sitting in spreadsheets. With CIFusion's data analysis engine, the quality team uploaded their CSV datasets and the AI identified 47 hidden patterns including a correlation between shift changeover timing and defect spikes. Within one year, they documented $520K in savings.",
     quote: '"We were sitting on a goldmine of data and didn\'t know it. CIFusion\'s analysis engine found patterns our quality team had been looking for years."',
-    author: '— Automotive Parts Manufacturing',
+    author: 'Automotive Parts Manufacturing',
     img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=220&fit=crop&q=80',
   },
   {
@@ -185,11 +189,11 @@ const caseStudies = [
     ],
     story: "A healthcare system with 1,000+ employees had a suggestion box program that averaged 3-week response times. CIFusion's two-level approval workflow transformed the process. Idea submissions increased 4.2x in the first quarter. Average approval time dropped to 72 hours. Employee satisfaction jumped from 41% to 94%.",
     quote: '"Our nurses and techs finally feel heard. When they submit an idea, they get a response in days, not weeks."',
-    author: '— Healthcare Operations',
+    author: 'Healthcare Operations',
     img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=220&fit=crop&q=80',
   },
   {
-    tab: '📈 Project Tracking', title: '$950K in Validated Savings — Every Dollar Tracked',
+    tab: '📈 Project Tracking', title: '$950K in Validated Savings, Every Dollar Tracked',
     metrics: [
       { val: '$950K', label: 'Validated Savings in 12 Months', color: 'text-amber-400' },
       { val: '89%', label: 'Project Completion Rate', color: 'text-cyan-400' },
@@ -197,8 +201,8 @@ const caseStudies = [
       { val: '14', label: 'Active CI Projects Tracked', color: 'text-pink-400' },
     ],
     story: "A mid-size manufacturer running 14 simultaneous CI projects had no visibility into progress or actual savings. CIFusion's project tracking gave every project a Kanban board, milestones, and savings tracker. Within 12 months, the company tracked $950K in validated savings with an 89% project completion rate.",
-    quote: '"For the first time, I can walk into a board meeting and show exactly how much our CI program has saved — with validated numbers, not estimates."',
-    author: '— Discrete Manufacturing',
+    quote: '"For the first time, I can walk into a board meeting and show exactly how much our CI program has saved, using validated numbers."',
+    author: 'Discrete Manufacturing',
     img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=220&fit=crop&q=80',
   },
   {
@@ -209,17 +213,17 @@ const caseStudies = [
       { val: '$1.8M', label: 'Total Savings Across Sites', color: 'text-emerald-400' },
       { val: '60%', label: 'Faster Deployment at New Sites', color: 'text-pink-400' },
     ],
-    story: "An energy company with facilities across 5 states found proven improvements at one site were never shared with others. CIFusion's replication module flagged validated projects automatically. A single torque calibration improvement was replicated across all 5 facilities in just 8 weeks — delivering $1.8M in total impact from a $12K investment.",
+    story: "An energy company with facilities across 5 states found proven improvements at one site were never shared with others. CIFusion's replication module flagged validated projects automatically. A single torque calibration improvement was replicated across all 5 facilities in 8 weeks, for $1.8M in total impact from a $12K investment.",
     quote: '"We used to reinvent the wheel at every plant. Now when something works, it spreads across the company in weeks, not years."',
-    author: '— Energy & Utilities',
+    author: 'Energy & Utilities',
     img: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&h=220&fit=crop&q=80',
   },
 ];
 
 const whyNow = [
-  { num: '01', icon: '🎯', title: 'AI Without the Guesswork', desc: "Boards are demanding AI strategies yesterday. CIFusion is a tangible, measurable AI deployment that proves value in weeks — not a science project that takes years. Your first \"AI win\" starts with listening to your people and letting AI do what it does best." },
-  { num: '02', icon: '📡', title: 'Data-Driven, Not Data-Drowned', desc: "You don't need a data lake or a team of data scientists. CIFusion turns everyday observations from your frontline workers into structured data, then uses AI to extract actionable insights. Your workforce IS your most valuable data source." },
-  { num: '03', icon: '👂', title: 'Listen to Win', desc: 'Companies that systematically listen to their workforce outperform competitors by 4.6x. CIFusion gives every employee a voice and every leader the data to act on it. Engagement goes up. Turnover goes down. Improvements compound.' },
+  { num: '01', icon: '🎯', title: 'An AI Project With a Number Attached', desc: "Boards want an AI strategy now. CIFusion is an AI deployment you can measure, and it can show value within weeks. It starts with the problems your people already see." },
+  { num: '02', icon: '📡', title: 'No Data Lake Required', desc: "You can start without a data lake or a data science team. CIFusion turns what frontline workers notice each day into structured data, and AI finds the patterns worth acting on." },
+  { num: '03', icon: '👂', title: 'Listen to Win', desc: 'Companies that systematically listen to their workforce outperform competitors by 4.6x. CIFusion gives every employee a way to be heard and gives leaders the data to act on what they hear.' },
 ];
 
 const industries = [
@@ -242,8 +246,21 @@ export default function Home() {
     return () => clearInterval(iv);
   }, [activeCase]);
 
+  // Scroll engine: mount on this page only and tear down on route change.
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = pageRef.current;
+    const engine = (window as unknown as { ScrollCraft?: { mount: (el: Element) => { layout: () => void; destroy: () => void } } }).ScrollCraft;
+    if (!root || !engine) return;
+    const sc = engine.mount(root);
+    // Images above the pinned act load late and move it, so re-measure when the page grows.
+    const ro = new ResizeObserver(() => sc.layout());
+    ro.observe(root);
+    return () => { ro.disconnect(); sc.destroy(); };
+  }, []);
+
   return (
-    <div>
+    <div ref={pageRef}>
       {/* ===== HERO ===== */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 grid-bg" />
@@ -327,11 +344,11 @@ export default function Home() {
             </div>
             <AnimatedSection delay={0.3}>
               <div>
-                <h3 className="font-heading text-xl font-bold text-gray-900 dark:text-white mb-4 leading-snug">The Real Problem Isn't Ideas — It's the Gap Between Seeing and Doing</h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-3">Your workforce spots defects, safety risks, and process waste every shift. But without a system to capture, analyze, and act on these insights, they disappear into thin air.</p>
-                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-3">Traditional CI programs rely on consultants, spreadsheets, and gut feeling. They're slow, expensive, and can't scale across sites.</p>
+                <h3 className="font-heading text-xl font-bold text-gray-900 dark:text-white mb-4 leading-snug">Your People See the Problems. Most Never Get Fixed.</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-3">Your workforce spots defects, safety risks, and process waste every shift. Without a system to capture and act on what they see, most of it is lost.</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-3">Traditional CI programs depend on consultants and spreadsheets, which makes them slow, expensive and hard to run across sites.</p>
                 <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-5">Meanwhile, every executive is asking: <strong className="text-gray-900 dark:text-white">"Where do we even start with AI?"</strong></p>
-                <p className="text-sm font-bold text-gray-900 dark:text-white">CIFusion is the answer. Start with your people. Amplify with AI. Prove with data.</p>
+                <p className="text-sm font-bold text-gray-900 dark:text-white">CIFusion starts with what your people already know, applies AI to it, and tracks the savings.</p>
                 <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=250&fit=crop&q=80" alt="Manufacturing floor" className="w-full h-48 object-cover rounded-xl mt-6 opacity-85" />
               </div>
             </AnimatedSection>
@@ -339,29 +356,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== HOW IT WORKS ===== */}
-      <section className="section-padding py-24 text-white relative overflow-hidden" style={{ background: '#0A1628' }}>
-        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
-        <div className="absolute top-[30%] left-[40%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px]" />
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <AnimatedSection>
-            <span className="inline-block px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-[2px] uppercase bg-amber-500/12 text-amber-400 mb-4">How It Works</span>
-            <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-3">From Idea to Impact in <span className="gradient-text">Four Steps</span></h2>
-            <p className="text-white/50 max-w-lg mx-auto mb-14">No consultants. No spreadsheets. Just your workforce, AI, and measurable results.</p>
-          </AnimatedSection>
-          <div className="grid md:grid-cols-4 gap-0">
-            {howItWorks.map((item, i) => (
-              <AnimatedSection key={item.step} delay={i * 0.1}>
-                <div className="relative text-center px-5 py-8">
-                  {i < 3 && <span className="hidden md:block absolute right-[-8px] top-[52px] text-xl text-white/10 font-bold">→</span>}
-                  <div className={`w-[72px] h-[72px] rounded-2xl mx-auto mb-5 flex items-center justify-center text-3xl ${i === 0 ? 'bg-gradient-to-br from-purple-500 to-purple-400' : i === 1 ? 'bg-gradient-to-br from-amber-500 to-orange-500' : i === 2 ? 'bg-gradient-to-br from-cyan-500 to-blue-500' : 'bg-gradient-to-br from-emerald-500 to-green-400'}`}>
-                    {item.emoji}
-                  </div>
-                  <h3 className="font-heading text-lg font-bold mb-2">{item.title}</h3>
-                  <p className="text-sm text-white/45 leading-relaxed">{item.desc}</p>
+      {/* ===== HOW IT WORKS: pinned scroll act (scrollcraft engine) ===== */}
+      <section data-sc-act="pin" data-sc-span="3.4" className="text-white relative" style={{ background: '#0A1628' }}>
+        <div data-sc-stage className="sc-stage">
+          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+          <div className="absolute top-[30%] left-[40%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[120px]" />
+          <div className="relative z-10 h-full section-padding pt-24 pb-8 lg:pt-20 flex items-center">
+            <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-[5fr_6fr] gap-8 lg:gap-16 items-center">
+              <div>
+                <span className="inline-block px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-[2px] uppercase bg-amber-500/12 text-amber-400 mb-4">How It Works</span>
+                <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-6 lg:mb-10">From Idea to Impact in <span className="gradient-text">Four Steps</span></h2>
+                <div className="relative h-[150px] sm:h-[130px] lg:h-[170px]">
+                  {howItWorks.map((item, i) => (
+                    <div key={item.step} data-sc-cue={STEP_CUES[i]} className="absolute inset-0">
+                      <h3 className="font-heading text-xl lg:text-2xl font-bold mb-2 lg:mb-3"><span className="font-mono text-sm text-white/35 mr-3">{item.step}</span>{item.title}</h3>
+                      <p className="text-sm lg:text-base text-white/60 leading-relaxed max-w-md">{item.desc}</p>
+                    </div>
+                  ))}
                 </div>
-              </AnimatedSection>
-            ))}
+                <div className="mt-4 lg:mt-8 max-w-md">
+                  <div className="h-[3px] rounded-full bg-white/10 overflow-hidden">
+                    <div className="h-full w-full gradient-bg origin-left" style={{ transform: 'scaleX(var(--sc-p, 0))' }} />
+                  </div>
+                  <div className="hidden sm:grid grid-cols-4 mt-3 text-[11px] font-semibold tracking-wide uppercase text-white/40">
+                    {howItWorks.map((item) => <span key={item.step}>{item.title}</span>)}
+                  </div>
+                </div>
+              </div>
+              <div className="relative w-full aspect-[16/10] max-h-[38svh] lg:max-h-none mx-auto">
+                {howItWorks.map((item, i) => (
+                  <div key={item.step} data-sc-cue={STEP_CUES[i]} className="absolute inset-0 rounded-2xl overflow-hidden bg-white shadow-2xl shadow-black/50 ring-1 ring-white/10">
+                    <img src={item.img} alt={item.alt} className="w-full h-full object-contain" loading="lazy" />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -417,8 +446,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto text-center">
           <AnimatedSection>
             <span className="inline-block px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-[2px] uppercase bg-purple-500/7 text-purple-600 dark:text-purple-400 mb-4">Platform</span>
-            <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-gray-900 dark:text-white">Everything You Need. <span className="gradient-text">Nothing You Don't.</span></h2>
-            <p className="text-gray-500 dark:text-gray-400 max-w-lg mx-auto mb-14">Built for operations teams in any industry — not another generic project tool.</p>
+            <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-gray-900 dark:text-white">One Platform, From Idea to <span className="gradient-text">Validated Savings</span></h2>
+            <p className="text-gray-500 dark:text-gray-400 max-w-lg mx-auto mb-14">Built for operations teams in any industry.</p>
           </AnimatedSection>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f, i) => (
@@ -494,7 +523,7 @@ export default function Home() {
           <AnimatedSection>
             <span className="inline-block px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-[2px] uppercase bg-pink-500/7 text-pink-500 dark:text-pink-400 mb-4">Why Now</span>
             <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-3 text-gray-900 dark:text-white">Every Company Wants AI. <span className="gradient-text">Few Know Where to Start.</span></h2>
-            <p className="text-gray-500 dark:text-gray-400 max-w-lg mx-auto mb-14">The AI race is on. But the smartest companies aren't starting with chatbots — they're starting with their workforce.</p>
+            <p className="text-gray-500 dark:text-gray-400 max-w-lg mx-auto mb-14">Most companies are still deciding where AI fits. The workforce is a practical place to begin.</p>
           </AnimatedSection>
           <div className="grid md:grid-cols-3 gap-6">
             {whyNow.map((w, i) => (
@@ -518,10 +547,10 @@ export default function Home() {
         <div className="absolute w-[600px] h-[600px] rounded-full top-[-200px] right-[-100px] blur-[40px]" style={{ background: 'radial-gradient(circle, rgba(124,58,237,0.2), transparent 70%)' }} />
         <div className="absolute w-[400px] h-[400px] rounded-full bottom-[-100px] left-[-50px] blur-[40px]" style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.15), transparent 70%)' }} />
         <div className="max-w-3xl mx-auto text-center relative z-10">
-          <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-white">Ready to Turn Your Workforce Into Your <span className="gradient-text">Competitive Advantage?</span></h2>
-          <p className="text-white/50 mb-8 max-w-md mx-auto">See CIFusion in action with a personalized 30-minute demo. No commitment, no pressure — just real results.</p>
+          <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-white">Ready to See What Your Workforce <span className="gradient-text">Already Knows?</span></h2>
+          <p className="text-white/50 mb-8 max-w-md mx-auto">See CIFusion on your own improvement challenges in a 30-minute demo, with no commitment.</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to="/demo" className="btn-primary inline-flex items-center gap-2">Request a Demo <ArrowRight className="w-4 h-4" /></Link>
+            <Link to="/demo" data-sc-magnet="0.25" className="btn-primary inline-flex items-center gap-2">Request a Demo <ArrowRight className="w-4 h-4" /></Link>
             <Link to="/pricing" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold border border-white/15 text-white bg-white/5 hover:bg-white/10 transition-all">View Pricing <ChevronRight className="w-4 h-4" /></Link>
           </div>
         </div>

@@ -60,7 +60,7 @@ function buildAutoReplyHTML(name: string) {
         <p style="font-size: 14px; color: #374151; line-height: 1.7; margin: 0;">Best regards,<br><strong>The CIFusion Team</strong></p>
       </div>
       <div style="background: #f9fafb; padding: 16px 32px; border-top: 1px solid #e5e7eb;">
-        <p style="margin: 0; font-size: 11px; color: #9ca3af;">CIFusion.ai — AI-Powered Continuous Improvement Platform</p>
+        <p style="margin: 0; font-size: 11px; color: #9ca3af;">CIFusion.ai | AI-Powered Continuous Improvement Platform</p>
       </div>
     </div>
   `;
@@ -97,7 +97,7 @@ export default function Contact() {
       // 1. Send notification to sales@cifusion.ai
       await sendEmail({
         to: 'sales@cifusion.ai',
-        subject: `[Contact] ${form.subject} — from ${form.name}`,
+        subject: `[Contact] ${form.subject}, from ${form.name}`,
         html: buildContactEmailHTML(form),
         from_alias: 'noreply',
       });
@@ -105,7 +105,7 @@ export default function Contact() {
       // 2. Send auto-reply to the user
       await sendEmail({
         to: form.email,
-        subject: "We've received your message — CIFusion",
+        subject: "We've received your message | CIFusion",
         html: buildAutoReplyHTML(form.name),
         from_alias: 'hello',
       });
@@ -149,7 +149,7 @@ export default function Contact() {
               Let's Start a <span className="gradient-text">Conversation</span>
             </h1>
             <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-10">
-              Whether you have questions about the platform, need pricing details, or want to explore a partnership — we're here to help.
+              Ask us about the platform, pricing or a partnership.
             </p>
             <div className="space-y-5">
               {[
@@ -170,10 +170,10 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right — Form */}
+          {/* Right: Form */}
           <div className="lg:col-span-3">
 <form onSubmit={handleSubmit} className="card-glass p-8 md:p-10">
-              {/* Honeypot — hidden from humans, catches bots */}
+              {/* Honeypot: hidden from humans, catches bots */}
               <input
                 type="text"
                 name="website"

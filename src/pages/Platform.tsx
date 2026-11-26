@@ -4,7 +4,7 @@ import { Brain, Lightbulb, GitBranch, BarChart3, Repeat, Shield, ArrowRight, Che
 const capabilities = [
   {
     icon: Lightbulb, title: 'Guided Idea Submission',
-    desc: 'A step-by-step wizard that helps any employee articulate their improvement idea — no training required. The AI asks smart follow-up questions to capture full context.',
+    desc: 'A step-by-step wizard that helps any employee describe an improvement idea without training. The AI asks follow-up questions to fill in the context.',
     details: ['Category & area selection', 'Problem description wizard', 'Impact estimation helper', 'Photo & document attachments'],
     img: '/platform-idea-submission.png',
   },
@@ -64,11 +64,11 @@ const newCapabilities = [
 ];
 
 const lssTemplates = [
-  { name: 'DMAIC', desc: 'Define, Measure, Analyze, Improve, Control — for complex, data-driven problems.' },
+  { name: 'DMAIC', desc: 'Define, Measure, Analyze, Improve, Control. For complex problems where you have data.' },
   { name: 'Kaizen', desc: 'Rapid improvement events for quick wins and team-driven solutions.' },
-  { name: '5 Whys', desc: 'Root cause analysis through iterative questioning — AI builds each question on the last.' },
+  { name: '5 Whys', desc: 'Root cause analysis by repeated questioning. The AI builds each question on your last answer.' },
   { name: 'FMEA', desc: 'Failure Mode and Effects Analysis for proactive risk identification.' },
-  { name: 'A3', desc: 'Structured problem-solving on a single page — the Toyota way.' },
+  { name: 'A3', desc: 'Structured problem solving on a single page, as practiced at Toyota.' },
 ];
 
 export default function Platform() {
@@ -116,7 +116,7 @@ export default function Platform() {
           <div className="text-center mb-16">
             <p className="text-xs font-mono font-medium text-purple-600 dark:text-purple-400 tracking-widest uppercase mb-3">Capabilities</p>
             <h2 className="font-heading text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-              Every Tool You Need, <span className="gradient-text">Nothing You Don't</span>
+              The Core Workflow, <span className="gradient-text">Screen by Screen</span>
             </h2>
           </div>
           <div className="space-y-8">

@@ -105,7 +105,7 @@ function buildDemoAutoReplyHTML(firstName: string, company: string) {
         <p style="font-size: 14px; color: #374151; line-height: 1.7; margin: 0;">Looking forward to showing you what's possible,<br><strong>The CIFusion Team</strong></p>
       </div>
       <div style="background: #f9fafb; padding: 16px 32px; border-top: 1px solid #e5e7eb;">
-        <p style="margin: 0; font-size: 11px; color: #9ca3af;">CIFusion.ai — AI-Powered Continuous Improvement Platform</p>
+        <p style="margin: 0; font-size: 11px; color: #9ca3af;">CIFusion.ai | AI-Powered Continuous Improvement Platform</p>
       </div>
     </div>
   `;
@@ -144,7 +144,7 @@ export default function Demo() {
       // 1. Send notification to demo@cifusion.ai
       await sendEmail({
      to: 'sales@cifusion.ai',
-        subject: `[Demo Request] ${form.firstName} ${form.lastName} — ${form.company} (${form.industry})`,
+        subject: `[Demo Request] ${form.firstName} ${form.lastName}, ${form.company} (${form.industry})`,
         html: buildDemoNotificationHTML(form),
         from_alias: 'noreply',
       });
@@ -232,14 +232,14 @@ export default function Demo() {
                 <span className="font-bold text-gray-900 dark:text-white">"CIFusion paid for itself in 6 weeks.</span>{' '}
                 Our teams went from 12 ideas per quarter to over 200, with AI doing the methodology selection."
               </p>
-              <p className="text-xs text-purple-600 dark:text-purple-400 font-medium mt-3">— Operations Director, Automotive Tier 1</p>
+              <p className="text-xs text-purple-600 dark:text-purple-400 font-medium mt-3">Operations Director, Automotive Tier 1</p>
             </div>
           </div>
 
-          {/* Right — Form */}
+          {/* Right: Form */}
           <div className="lg:col-span-3">
             <form onSubmit={handleSubmit} className="card-glass p-8 md:p-10">
-              {/* Honeypot — hidden from humans, catches bots */}
+              {/* Honeypot: hidden from humans, catches bots */}
               <input
                 type="text"
                 name="website"
@@ -334,7 +334,7 @@ export default function Demo() {
                 {sending ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</> : <><Send className="w-4 h-4" /> Request Your Demo</>}
               </button>
               <p className="text-[11px] text-gray-400 dark:text-gray-600 text-center mt-4">
-                We'll respond within 24 hours. No spam — just a personalized demo.
+                We'll respond within 24 hours to arrange a demo built around your operations.
               </p>
             </form>
           </div>

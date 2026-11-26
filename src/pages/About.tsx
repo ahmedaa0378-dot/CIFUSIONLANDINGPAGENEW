@@ -5,13 +5,13 @@ const values = [
   { icon: Target, title: 'Impact-Driven', desc: 'Every feature we build must drive measurable business outcomes. If it doesn\'t improve the improvement process, it doesn\'t ship.' },
   { icon: Lightbulb, title: 'Frontline First', desc: 'We design for the people closest to the problem. If a shop floor operator can\'t use it intuitively, we haven\'t done our job.' },
   { icon: Shield, title: 'Enterprise Trust', desc: 'Data isolation, a SOC 2 Type II audit in progress, and zero-compromise security. Our customers trust us with their competitive advantage.' },
-  { icon: Brain, title: 'AI With Purpose', desc: 'AI isn\'t a gimmick — it\'s the core engine. We use it to democratize Lean Six Sigma expertise that was previously locked behind expensive consultants.' },
+  { icon: Brain, title: 'AI With Purpose', desc: 'AI is the core of the product. We use it to give every team Lean Six Sigma expertise that used to require expensive consultants.' },
 ];
 
 const milestones = [
   { year: '2024', event: 'Founded Allegiant InfoTech with a mission to democratize continuous improvement' },
-  { year: '2024', event: 'Built the CIFusion MVP — AI-powered idea analysis engine goes live' },
-  { year: '2025', event: 'Enterprise foundation ships — Azure SSO, multi-tenant architecture, and data replication' },
+  { year: '2024', event: 'Built the CIFusion MVP, and the AI-powered idea analysis engine goes live' },
+  { year: '2025', event: 'Enterprise foundation ships: Azure SSO, multi-tenant architecture, and data replication' },
   { year: '2025', event: 'Platform built and validated for manufacturing, healthcare, pharma, and aerospace use cases' },
   { year: '2026', event: 'First enterprise customer goes live in production' },
   { year: '2026', event: 'AI coaching engine and interactive Lean Six Sigma templates launch' },
@@ -47,8 +47,8 @@ export default function About() {
             </div>
             <h3 className="font-heading text-xl font-extrabold mb-3 text-gray-900 dark:text-white">Our Vision</h3>
             <p className="text-gray-500 dark:text-gray-400 leading-relaxed">
-              A world where every organization — from a 50-person plant in Pune to a global
-              automotive OEM — has access to the same caliber of continuous improvement intelligence
+              A world where every organization, from a 50-person plant in Pune to a global
+              automotive OEM, has access to the same caliber of continuous improvement intelligence
               that today only the Fortune 100 can afford. We're building the infrastructure for a
               global improvement culture powered by AI.
             </p>
@@ -100,30 +100,28 @@ export default function About() {
           </div>
           <div className="space-y-5 text-gray-600 dark:text-gray-400 leading-relaxed">
             <p>
-              CIFusion wasn't built by a software company that discovered Lean Six Sigma along the way.
-              It was built by a practitioner who has spent more than 18 years inside it — leading
-              continuous improvement and quality programs where the results had to be real, measurable,
-              and defensible.
+              CIFusion was built by a practitioner who has spent more than 18 years leading
+              continuous improvement and quality programs, where the results had to be measured
+              and defended.
             </p>
             <p>
               Our founder is a certified <strong>Lean Six Sigma Master Black Belt</strong> with deep,
               hands-on experience across manufacturing, automotive, pharmaceutical, healthcare, and
-              aerospace operations. That means real fluency with the full improvement toolkit — DMAIC,
-              Design for Six Sigma, Kaizen, value stream mapping, FMEA, and structured root-cause
-              analysis — applied to problems on actual shop floors and in real operations, not just in
-              theory.
+              aerospace operations. That experience covers DMAIC,
+              Design for Six Sigma, Kaizen, value stream mapping, FMEA and structured root-cause
+              analysis, applied to problems on shop floors and in live operations.
             </p>
             <p>
               Across those years, the same gap kept showing up: the methodology works, but access to it
               doesn't scale. Structured improvement stayed locked behind six-figure consulting
               engagements and a short supply of certified experts, leaving most mid-market organizations
-              on the outside. CIFusion exists to close that gap — encoding hard-won CI expertise into AI
+              on the outside. CIFusion exists to close that gap by encoding that CI expertise into AI,
               so a frontline operator can get the same caliber of guidance a Black Belt would give.
             </p>
             <p>
               Operated under <strong>Allegiant InfoTech</strong>, CIFusion pairs that deep continuous
-              improvement domain knowledge with modern software engineering — a combination of people
-              who have actually run improvement programs and people who can build the technology to
+              improvement domain knowledge with modern software engineering. The team combines people
+              who have run improvement programs with people who can build the technology to
               scale them.
             </p>
           </div>

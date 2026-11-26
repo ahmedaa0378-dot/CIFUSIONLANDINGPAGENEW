@@ -56,7 +56,7 @@ const tiers = [
   {
     name: 'Dedicated',
     icon: Crown,
-    description: 'Full isolation for regulated industries — pharma, healthcare, aerospace, and defense.',
+    description: 'Full isolation for regulated industries such as pharma, healthcare, aerospace and defense.',
     highlight: false,
     cta: 'Request a Demo',
     isCustom: true,
@@ -97,15 +97,15 @@ const tiers = [
 ];
 
 const faqs = [
-  { q: 'What industries does CIFusion support?', a: 'CIFusion is built for any industry practicing continuous improvement — manufacturing, healthcare, pharma, automotive, aerospace, energy, financial services, construction, and more. The AI adapts its methodology recommendations based on your industry context, problem type, and organizational maturity.' },
-  { q: 'Do employees need Lean Six Sigma training to use it?', a: "Not at all. Submitting an idea takes 2 minutes — describe the problem, select a category, done. The AI handles methodology selection, complexity estimation, and approach reasoning. Managers and CSI Heads get recommendations with full context to make informed approval decisions." },
+  { q: 'What industries does CIFusion support?', a: 'CIFusion works in any industry that practices continuous improvement, including manufacturing, healthcare, pharma, automotive, aerospace, energy, financial services and construction. The AI adapts its methodology recommendations based on your industry context, problem type, and organizational maturity.' },
+  { q: 'Do employees need Lean Six Sigma training to use it?', a: "No. Submitting an idea takes about 2 minutes: describe the problem and select a category. The AI handles methodology selection, complexity estimation, and approach reasoning. Managers and CSI Heads get recommendations with full context to make informed approval decisions." },
   { q: 'What AI powers the recommendations?', a: "CIFusion uses enterprise-grade large language models, accessed through secure server-side APIs. The AI is configured with domain expertise across Lean Six Sigma methodologies including DMAIC, Kaizen, PDCA, 5 Whys, FMEA, A3 Problem Solving, Value Stream Mapping, Poka-Yoke, SMED, and TPM." },
   { q: 'What assessments are included?', a: "Two frameworks are built in: an ISO 9001 gap assessment and an Industry 4.0 Readiness Assessment. For each one you can upload a report you already have for AI analysis, or answer a guided questionnaire. You can also add your own framework. Results are indicative self-assessments that feed your improvement roadmap; they are not a certification or an official third-party assessment." },
   { q: 'How do AI Assistant credits work?', a: 'Every user gets a monthly allowance of AI Assistant chat credits, separate from the AI analysis credits on your plan. The balance and refresh date are shown in the chat window, and allowances can be adjusted per organization.' },
-  { q: 'How is our data protected?', a: 'Every tenant has row-level security isolation — your data is completely invisible to other tenants. Data is never shared across organizations or used to train AI models. Enterprise plans include SSO integration. Dedicated plans offer a completely separate database instance with custom data residency.' },
-  { q: 'Is there a free pilot program?', a: 'Yes! We offer a 30-day guided pilot for qualified organizations. This includes full platform setup for one department, AI configuration, seed data from your operations, and dedicated support from our CI technology team.' },
+  { q: 'How is our data protected?', a: 'Every tenant has row-level security isolation, so other tenants cannot see your data. Data is never shared across organizations or used to train AI models. Enterprise plans include SSO integration. Dedicated plans offer a completely separate database instance with custom data residency.' },
+  { q: 'Is there a free pilot program?', a: 'Yes. We offer a 30-day guided pilot for qualified organizations. This includes full platform setup for one department, AI configuration, seed data from your operations, and dedicated support from our CI technology team.' },
   { q: 'How long does implementation take?', a: 'Enterprise SSO: 3-4 weeks including identity provider integration. Dedicated: 4-6 weeks for database provisioning and security review. Custom: Scoped per project. We handle all the technical configuration.' },
-  { q: 'Can we migrate from existing CI tools or spreadsheets?', a: "Absolutely. We provide data migration support to import your existing ideas, projects, and historical data from spreadsheets, SharePoint, or other CI platforms. Our team will map your existing workflows to CIFusion's approval structure." },
+  { q: 'Can we migrate from existing CI tools or spreadsheets?', a: "Yes. We provide data migration support to import your existing ideas, projects, and historical data from spreadsheets, SharePoint, or other CI platforms. Our team will map your existing workflows to CIFusion's approval structure." },
 ];
 
 export default function Pricing() {
